@@ -1583,3 +1583,34 @@ html:not([data-theme='dark']) .logo2.tone-auto .lg-sombre { display: none; }
   .intro.go .il-shine { opacity: 0; }
   .ftr-logo .logo2::after { animation: none; display: none; }
 }
+
+/* ==========================================================================
+   Logos des marques : pastilles blanches (carrousel, cartes de services, admin)
+   ========================================================================== */
+.bm-tile { display: grid; place-items: center; flex: none; background: #fff; border-radius: 16px; overflow: hidden; }
+.bm-tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bm-tile .bm-svg { width: 78%; height: 60%; color: #1b1f24; }
+.bmq-track { gap: clamp(12px, 1.4vw, 20px); animation-duration: calc(var(--bmq-n, 64) * 1.6s); }
+.bmq-item { opacity: 1; }
+.bmq-item .bm-tile { width: clamp(58px, 5vw, 74px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 6px 18px rgba(0,0,0,.28); filter: saturate(.9) brightness(.94); transition: filter .3s, transform .3s, box-shadow .3s; }
+.bmq-item:hover .bm-tile { filter: none; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.34); }
+html[data-theme='light'] .bmq-item .bm-tile { border-color: #e3e6ea; box-shadow: 0 4px 14px rgba(16,24,32,.07); filter: none; }
+html[data-theme='light'] .bmq-item:hover .bm-tile { box-shadow: 0 10px 22px rgba(16,24,32,.12); }
+@media (max-width: 640px) { .bmq-track { animation-duration: calc(var(--bmq-n, 64) * 1.25s); } }
+/* pastilles des cartes de services */
+.bch-chip.bm-tile { width: 26px; height: 26px; border-radius: 50%; padding: 1px; background: #fff; border: 1.5px solid var(--surface, #1d1f23); margin-left: -7px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.bch-chip.bm-tile:first-child { margin-left: 0; }
+.bch-chip.bm-tile img { border-radius: 50%; }
+html[data-theme='light'] .bch-chip.bm-tile { border-color: #fff; box-shadow: 0 0 0 1px #e3e6ea; }
+.bch-pop { grid-template-rows: auto minmax(0, 1fr); }
+.bch-grid { overflow-y: auto; align-content: start; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 10px 6px; padding: 2px 2px 6px; overscroll-behavior: contain; scrollbar-width: thin; }
+.bch-cell-tile.bm-tile { width: 38px; height: 38px; border-radius: 10px; }
+.bch-cell small { max-width: 58px; }
+@media (max-width: 420px) { .bch-grid { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); } }
+/* admin */
+.adm-bm.bm-tile { width: 76%; aspect-ratio: 1; border-radius: 14px; }
+.bch-chip.bm-tile { border-radius: 8px; padding: 0; }
+.bch-chip.bm-tile img { border-radius: 0; }
+.adm-bm.bm-tile { width: auto; height: 92%; aspect-ratio: 1; border-radius: 10px; }
+.bch-stack { gap: 4px; }
+.bch-chip.bm-tile, .bch-chip.bm-tile:first-child { margin-left: 0; }

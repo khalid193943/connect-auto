@@ -1,10 +1,10 @@
 'use client'
 import { useState } from 'react'
 import { X } from 'lucide-react'
-import { BrandLogo } from './BrandLogo'
+import { BrandMark } from './BrandMark'
 import { BRAND_LIST } from '@/lib/brands'
 
-/** Pastilles des marques les plus courantes + « +13 » qui ouvre la liste complète sur la carte. */
+/** Pastilles des marques les plus courantes + « +N » qui ouvre la liste complète sur la carte. */
 export function BrandChips({ max = 5 }: { max?: number }) {
   const [open, setOpen] = useState(false)
   const shown = BRAND_LIST.slice(0, max)
@@ -19,7 +19,7 @@ export function BrandChips({ max = 5 }: { max?: number }) {
       <span className="bch">
         <span className="bch-stack" aria-label={`Toutes marques : ${BRAND_LIST.map((b) => b.name).join(', ')}`} role="img">
           {shown.map((b) => (
-            <span key={b.id} className="bch-chip" title={b.name}><BrandLogo id={b.id} className="bch-logo" /></span>
+            <BrandMark key={b.id} b={b} className="bch-chip" />
           ))}
         </span>
         <button type="button" className="bch-more" aria-expanded={open} aria-label={`Voir les ${BRAND_LIST.length} marques`} onClick={toggle}>+{rest}</button>
@@ -32,7 +32,7 @@ export function BrandChips({ max = 5 }: { max?: number }) {
           </span>
           <span className="bch-grid">
             {BRAND_LIST.map((b) => (
-              <span key={b.id} className="bch-cell" title={b.name}><BrandLogo id={b.id} className="bch-logo" /><small>{b.name.replace(' Automobiles', '').replace('-Benz', '')}</small></span>
+              <span key={b.id} className="bch-cell" title={b.name}><BrandMark b={b} className="bch-cell-tile" /><small>{b.name.replace(' Automobiles', '').replace('-Benz', '')}</small></span>
             ))}
           </span>
         </span>
