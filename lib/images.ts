@@ -20,6 +20,7 @@ export const SLOTS: { id: string; label: string; where: string; ratio: string }[
   { id: 'IMG-18', label: 'Portrait de Fouad', where: 'Le garage', ratio: '4/5' },
   { id: 'IMG-19', label: 'L’équipe', where: 'Le garage', ratio: '3/2' },
   { id: 'IMG-20', label: 'L’atelier en grand', where: 'Le garage', ratio: '21/9' },
+  { id: 'IMG-23', label: 'Section « Prenez soin de votre véhicule »', where: 'Accueil', ratio: '4/5' },
   { id: 'IMG-21', label: 'Entrée et parking', where: 'Contact', ratio: '3/2' },
   { id: 'IMG-22', label: 'Expertise de reprise', where: 'Reprise', ratio: '3/2' },
   { id: 'IMG-24-1', label: 'Bandeau Entretien', where: 'Page service', ratio: '21/9' },
@@ -38,7 +39,7 @@ export const SLOTS: { id: string; label: string; where: string; ratio: string }[
  * depuis l’admin (Plus → Photos du site), qui ont toujours la priorité.
  */
 export const LOCAL_IMAGES: Record<string, string> = {
-  'IMG-01': '/images/hero-studio.webp',
+  'IMG-01': '/images/hero-garage.webp',
   'IMG-02': '/images/cat-voitures.webp',
   'IMG-03': '/images/cat-utilitaires.webp',
   'IMG-04': '/images/cat-camions.webp',
@@ -58,6 +59,7 @@ export const LOCAL_IMAGES: Record<string, string> = {
   'IMG-18': '/images/reprise.webp',
   'IMG-19': '/images/detail-freinage.webp',
   'IMG-20': '/images/atelier.webp',
+  'IMG-23': '/images/svc-mecanique.webp',
   'IMG-21': '/images/svc-cartegrise.webp',
   'IMG-22': '/images/reprise.webp',
   'IMG-24-1': '/images/svc-entretien.webp',

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { BrandCarousel } from '@/components/BrandCarousel'
 import { BrandChips } from '@/components/BrandChips'
 import Image from 'next/image'
-import { ArrowRight, CalendarCheck, Clock, MapPin, Phone, Wrench } from 'lucide-react'
+import { ArrowRight, BadgeCheck, CalendarCheck, Clock, MapPin, Phone, ShieldCheck, Wrench } from 'lucide-react'
 import { getReviews, getServices, getSettings, getVehicles } from '@/lib/data'
 import { CATEGORIES } from '@/lib/site'
 import { slotSrc } from '@/lib/images'
@@ -19,7 +19,7 @@ export default async function Home() {
   const featured = [...available.filter((v) => v.featured), ...available.filter((v) => !v.featured)].slice(0, 12)
   const count = (c: string) => available.filter((v) => v.category === c).length
   const rating = String(s.googleRating).replace('.', ',')
-  const heroImg = slotSrc(img, 'IMG-01') ?? '/images/hero-studio.webp'
+  const heroImg = slotSrc(img, 'IMG-01') ?? '/images/hero-garage.webp'
 
   return (
     <>
@@ -27,7 +27,7 @@ export default async function Home() {
       <section className="h6 wrap" aria-labelledby="hero-title">
         <div className="h6-card">
           <div className="h6-media">
-            <Image src={heroImg} alt="Véhicule d’occasion en studio" fill priority sizes="(max-width: 900px) 100vw, 60vw" style={{ objectFit: 'cover', objectPosition: '50% 62%' }} />
+            <Image src={heroImg} alt="Le garage Connect Auto à Milhaud : showroom et atelier" fill priority sizes="(max-width: 900px) 100vw, 60vw" style={{ objectFit: 'cover', objectPosition: '50% 58%' }} />
           </div>
           <svg className="h6-trails" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden>
             <defs>
@@ -126,6 +126,34 @@ export default async function Home() {
               </div>
             )
           })}
+        </div>
+      </section>
+
+      {/* ============ PRENEZ SOIN DE VOTRE VÉHICULE ============ */}
+      <section className="wrap care-wrap" aria-labelledby="care-title">
+        <div className="care">
+          <div className="care-glow" aria-hidden />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="care-mark" src="/brand/logo-utilitaire-fond-sombre.svg" alt="" aria-hidden />
+          <div className="care-txt">
+            <p className="care-kicker"><Wrench /> Atelier toutes marques · Milhaud</p>
+            <h2 id="care-title">Prenez soin de votre véhicule,<br /><em>on s’occupe du reste.</em></h2>
+            <p className="care-lead">Entretien, révision, pneus, carrosserie : une seule équipe, du diagnostic à la remise des clés. Le prix est annoncé avant, toujours.</p>
+            <ul className="care-points">
+              <li><BadgeCheck /><span><b>Devis gratuit</b> et clair avant toute intervention</span></li>
+              <li><ShieldCheck /><span><b>Toutes marques</b>, voitures et utilitaires</span></li>
+              <li><CalendarCheck /><span><b>Rendez-vous en 1 minute</b>, on vous rappelle pour confirmer le créneau</span></li>
+            </ul>
+            <div className="care-ctas">
+              <Link href="/rendez-vous" className="btn care-btn">Prendre rendez-vous <ArrowRight /></Link>
+              <a href={telHref(s.phone)} className="btn care-btn-ghost"><Phone /> {s.phone}</a>
+              <span className="care-open"><OpenStatus hours={s.hours} /></span>
+            </div>
+          </div>
+          <figure className="care-img">
+            <Image src={slotSrc(img, 'IMG-23') ?? '/images/svc-mecanique.webp'} alt="Mécanicien au travail dans l’atelier Connect Auto" fill sizes="(max-width: 900px) 100vw, 40vw" style={{ objectFit: 'cover' }} />
+            <figcaption><b className="num">{rating}<small>/5</small></b><Stars value={Number(s.googleRating) || 5} /><span>avis Google</span></figcaption>
+          </figure>
         </div>
       </section>
 
