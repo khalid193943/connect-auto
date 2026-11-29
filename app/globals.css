@@ -1670,3 +1670,11 @@ html:not([data-theme='dark']) .hlogo .hl-sombre, html[data-theme='dark'] .hlogo 
   .care-ctas .btn { flex: 1 1 100%; justify-content: center; }
   .care-open { width: 100%; }
 }
+
+/* en-tête : le logo est calé sur la hauteur, avec une marge égale en haut et en bas */
+:root { --hdr: 104px; }
+.hdr-logo { width: auto; height: calc(var(--hdr) - 26px); display: flex; align-items: center; }
+.hlogo { display: block; width: auto; height: 100%; }
+.hlogo img { width: auto; height: 100%; }
+.menu .hlogo { width: auto; height: 72px; }
+@media (max-width: 640px) { :root { --hdr: 80px; } .hdr-logo { width: auto; height: calc(var(--hdr) - 20px); } .menu .hlogo { height: 60px; } }
