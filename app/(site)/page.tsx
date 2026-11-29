@@ -19,7 +19,7 @@ export default async function Home() {
   const featured = [...available.filter((v) => v.featured), ...available.filter((v) => !v.featured)].slice(0, 12)
   const count = (c: string) => available.filter((v) => v.category === c).length
   const rating = String(s.googleRating).replace('.', ',')
-  const heroImg = slotSrc(img, 'IMG-01') ?? '/images/hero-garage.webp'
+  const heroImg = slotSrc(img, 'IMG-01') ?? '/images/hero-utilitaires.webp'
 
   return (
     <>
@@ -27,7 +27,7 @@ export default async function Home() {
       <section className="h6 wrap" aria-labelledby="hero-title">
         <div className="h6-card">
           <div className="h6-media">
-            <Image src={heroImg} alt="Le garage Connect Auto à Milhaud : showroom et atelier" fill priority sizes="(max-width: 900px) 100vw, 60vw" style={{ objectFit: 'cover', objectPosition: '50% 58%' }} />
+            <Image src={heroImg} alt="Utilitaires d’occasion devant le garage Connect Auto à Milhaud" fill priority sizes="(max-width: 900px) 100vw, 60vw" style={{ objectFit: 'cover', objectPosition: '62% 55%' }} />
           </div>
           <svg className="h6-trails" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden>
             <defs>

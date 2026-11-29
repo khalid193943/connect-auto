@@ -39,7 +39,7 @@ export const SLOTS: { id: string; label: string; where: string; ratio: string }[
  * depuis l’admin (Plus → Photos du site), qui ont toujours la priorité.
  */
 export const LOCAL_IMAGES: Record<string, string> = {
-  'IMG-01': '/images/hero-garage.webp',
+  'IMG-01': '/images/hero-utilitaires.webp',
   'IMG-02': '/images/cat-voitures.webp',
   'IMG-03': '/images/cat-utilitaires.webp',
   'IMG-04': '/images/cat-camions.webp',
