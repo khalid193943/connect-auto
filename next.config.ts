@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next'
 
-/** Une fois le domaine officiel actif sur Vercel (variable SITE_URL renseignée), l'ancienne adresse *.vercel.app y renvoie. */
-const primary = process.env.SITE_URL ? new URL(process.env.SITE_URL) : null
+/** Le domaine officiel est actif : en production, l'ancienne adresse *.vercel.app et le www y renvoient (301). */
+const primary = process.env.SITE_URL ? new URL(process.env.SITE_URL) : process.env.VERCEL_ENV === 'production' ? new URL('https://connectauto-utilitaire.com') : null
 const legacyHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'connect-auto.vercel.app'
 
 const nextConfig: NextConfig = {
