@@ -379,6 +379,7 @@ export async function saveContact(_: R, fd: FormData): Promise<R> {
     googleRating: numv(fd, 'googleRating') ?? s.googleRating,
     googleCount: numv(fd, 'googleCount') ?? s.googleCount,
     googleUrl: str(fd, 'googleUrl', 500) || s.googleUrl,
+    googleReviewUrl: str(fd, 'googleReviewUrl', 500),
     facebookUrl: str(fd, 'facebookUrl', 300),
     instagramUrl: str(fd, 'instagramUrl', 300),
     leboncoinUrl: str(fd, 'leboncoinUrl', 300),

@@ -174,6 +174,8 @@ export interface Settings {
   googleRating: number
   googleCount: number
   googleUrl: string
+  /** lien direct « Écrire un avis » Google (https://g.page/r/…/review ou search.google.com/local/writereview?placeid=…) */
+  googleReviewUrl?: string
   facebookUrl?: string
   instagramUrl?: string
   leboncoinUrl?: string
