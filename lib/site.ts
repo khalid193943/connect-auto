@@ -6,8 +6,8 @@ export const PRIMARY_DOMAIN = 'connectauto-utilitaire.com'
 export const SITE_URL = (process.env.SITE_URL || (process.env.VERCEL ? `https://${PRIMARY_DOMAIN}` : 'http://localhost:3000')).replace(/\/$/, '')
 /** Indexé par Google en production seulement (jamais les aperçus Vercel ni le local). */
 export const INDEXABLE = process.env.VERCEL_ENV === 'production' || process.env.FORCE_INDEXABLE === '1'
-/** Identifiant Google Analytics 4 (G-XXXXXXX), chargé seulement après consentement. */
-export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || ''
+/** Identifiant Google Analytics 4 du garage (flux « Connect Auto Flux »), chargé seulement après consentement, en production seulement. */
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || (process.env.VERCEL_ENV === 'production' ? 'G-STRKRXRWD9' : '')
 
 export const CATEGORIES: { key: Category; label: string; singular: string; slot: string; seoTitle: string; seoText: string }[] = [
   {
