@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getSettings } from '@/lib/data'
 import { PageHero } from '@/components/PageHero'
+import { ConsentReset } from '@/components/Analytics'
 
 export const metadata: Metadata = { title: 'Politique de confidentialité', alternates: { canonical: '/confidentialite' } }
 
@@ -32,8 +33,10 @@ export default async function Privacy() {
           </p>
           <h2>Cookies</h2>
           <p>
-            Ce site n’utilise aucun cookie publicitaire ni outil de mesure d’audience. Un cookie technique sert uniquement à la connexion de l’équipe à
-            l’espace de gestion. La carte de la page Contact est fournie par Google Maps, qui peut déposer ses propres cookies lorsque vous l’affichez.
+            Aucun cookie publicitaire. Un cookie technique sert uniquement à la connexion de l’équipe à l’espace de gestion. La mesure d’audience
+            (Google Analytics) n’est activée que si vous l’acceptez dans le bandeau affiché à votre première visite ; votre choix est conservé 6 mois et
+            vous pouvez le modifier à tout moment : <ConsentReset />. La carte de la page Contact est fournie par Google Maps, qui peut déposer ses propres
+            cookies lorsque vous l’affichez.
           </p>
           <h2>Vos droits</h2>
           <p>

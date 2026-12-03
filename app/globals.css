@@ -1678,3 +1678,18 @@ html:not([data-theme='dark']) .hlogo .hl-sombre, html[data-theme='dark'] .hlogo 
 .hlogo img { width: auto; height: 100%; }
 .menu .hlogo { width: auto; height: 72px; }
 @media (max-width: 640px) { :root { --hdr: 80px; } .hdr-logo { width: auto; height: calc(var(--hdr) - 20px); } .menu .hlogo { height: 60px; } }
+
+/* ==========================================================================
+   Bandeau de consentement (mesure d’audience)
+   ========================================================================== */
+.consent { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 900; width: min(calc(100% - 24px), 720px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px 14px 20px; border-radius: 18px;
+  background: rgba(20,22,26,.96); color: #fff; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); backdrop-filter: blur(10px); animation: consentIn .4s ease; }
+@keyframes consentIn { from { opacity: 0; transform: translate(-50%, 12px); } }
+.consent p { margin: 0; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.88); }
+.consent p a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.consent-btns { display: flex; gap: 8px; flex: none; }
+.consent-btns .btn { padding: 10px 16px; font-size: 14px; }
+.consent-btns .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.18); }
+.consent-reset { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 640px) { .consent { flex-direction: column; align-items: stretch; bottom: calc(84px + env(safe-area-inset-bottom)); } .consent-btns .btn { flex: 1; justify-content: center; } }

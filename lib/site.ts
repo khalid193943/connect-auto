@@ -1,8 +1,13 @@
 import type { Category } from './types'
 
-export const SITE_URL = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')).replace(/\/$/, '')
-/** Le site n'est indexé par Google qu'une fois le vrai nom de domaine renseigné (SITE_URL). */
-export const INDEXABLE = !!process.env.SITE_URL
+/** Nom de domaine officiel (acheté chez Namecheap, branché sur Vercel). */
+export const PRIMARY_DOMAIN = 'connectauto-utilitaire.com'
+/** Adresse publique du site : toujours le domaine officiel en production (canonique, sitemap, partages), le serveur local sinon. */
+export const SITE_URL = (process.env.SITE_URL || (process.env.VERCEL ? `https://${PRIMARY_DOMAIN}` : 'http://localhost:3000')).replace(/\/$/, '')
+/** Indexé par Google en production seulement (jamais les aperçus Vercel ni le local). */
+export const INDEXABLE = process.env.VERCEL_ENV === 'production' || process.env.FORCE_INDEXABLE === '1'
+/** Identifiant Google Analytics 4 (G-XXXXXXX), chargé seulement après consentement. */
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || ''
 
 export const CATEGORIES: { key: Category; label: string; singular: string; slot: string; seoTitle: string; seoText: string }[] = [
   {

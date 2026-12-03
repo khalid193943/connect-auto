@@ -79,7 +79,7 @@ export async function lookupPlate(raw: string): Promise<PlateResult> {
 
 async function viaApiPlaque(plate: string): Promise<PlateResult> {
   const u = new URL(process.env.PLAQUE_API_URL || 'https://api.apiplaqueimmatriculation.com/carte-grise')
-  u.searchParams.set('host_name', process.env.PLAQUE_API_HOST || 'connectauto-service.fr')
+  u.searchParams.set('host_name', process.env.PLAQUE_API_HOST || 'connectauto-utilitaire.com')
   u.searchParams.set('immatriculation', plate)
   u.searchParams.set('token', process.env.PLAQUE_API_TOKEN!)
   u.searchParams.set('format', 'json')

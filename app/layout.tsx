@@ -4,7 +4,8 @@ import '@fontsource-variable/archivo/wdth-italic.css'
 import '@fontsource-variable/dm-sans/opsz.css'
 import '@fontsource-variable/montserrat/wght.css'
 import './globals.css'
-import { SITE_URL, INDEXABLE } from '@/lib/site'
+import { SITE_URL, INDEXABLE, GA_ID } from '@/lib/site'
+import { Analytics } from '@/components/Analytics'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     'Garage indépendant à Milhaud (Gard) : voitures, utilitaires, camions et motos d’occasion, reprise de votre véhicule, entretien, mécanique, carrosserie, pneus, pare-brise et carte grise.',
   applicationName: 'Connect Auto',
   robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   openGraph: { type: 'website', locale: 'fr_FR', siteName: 'Connect Auto' },
   formatDetection: { telephone: false },
 }
@@ -22,7 +24,8 @@ export const viewport: Viewport = { themeColor: '#f3f4f6', width: 'device-width'
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body>{children}
+        <Analytics id={GA_ID} /></body>
     </html>
   )
 }

@@ -50,3 +50,14 @@ Pour l’activer, renseigner dans Vercel **une** de ces variables :
 | `REGCHECK_USERNAME` | regcheck.org.uk (CheckFrance) |
 
 Chaque recherche consomme un crédit chez le fournisseur ; la même plaque retapée dans les 24 h ne recoûte rien. En démo (sans base de données) un exemple est renvoyé, sans frais.
+
+## Nom de domaine, indexation Google, Analytics
+
+Domaine officiel : **connectauto-utilitaire.com** (Namecheap), site hébergé sur Vercel.
+
+1. **Vercel** → projet → Settings → Domains → ajouter `connectauto-utilitaire.com` et `www.connectauto-utilitaire.com` (le www redirige vers l'apex). Vercel affiche les enregistrements DNS à créer.
+2. **Namecheap** → Domain List → Manage → Advanced DNS : supprimer les enregistrements par défaut (parking), puis créer les enregistrements donnés par Vercel (en général : `A @ 76.76.21.21` et `CNAME www cname.vercel-dns.com`). Attendre que Vercel affiche « Valid Configuration » (quelques minutes à quelques heures).
+3. **Vercel** → Settings → Environment Variables → `SITE_URL = https://connectauto-utilitaire.com` (Production), puis Redeploy. Cela active la redirection permanente de `connect-auto.vercel.app` vers le domaine. Le robots.txt, le sitemap et les balises canoniques utilisent déjà le domaine en production.
+4. **Google Search Console** : propriété de type « Domaine » `connectauto-utilitaire.com`, vérification par enregistrement `TXT` à ajouter dans Namecheap. Puis Sitemaps → `https://connectauto-utilitaire.com/sitemap.xml`. (Alternative : propriété « Préfixe d'URL » et balise HTML → mettre le code dans `GOOGLE_SITE_VERIFICATION`.)
+5. **Google Analytics 4** : créer la propriété, récupérer l'ID de mesure `G-…`, le mettre dans `NEXT_PUBLIC_GA_ID`, redéployer. Le script n'est chargé qu'après « Accepter » dans le bandeau (CNIL) ; jamais dans l'espace garage.
+6. **Google Business Profile** : renseigner le site `https://connectauto-utilitaire.com` sur la fiche du garage (c'est ce qui ramène le plus de visites locales).
