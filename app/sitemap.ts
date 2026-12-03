@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getServices, getVehicles } from '@/lib/data'
 import { ARTICLES } from '@/lib/articles'
 import { CATEGORIES, SITE_URL } from '@/lib/site'
+import { AREAS } from '@/lib/geo'
 
 export const revalidate = 3600
 
@@ -19,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u('/rendez-vous', 0.7, 'monthly'),
     u('/tarifs', 0.6, 'monthly'),
     u('/a-propos', 0.5, 'yearly'),
+    ...AREAS.map((a) => u(`/garage/${a.slug}`, 0.6, 'monthly')),
     u('/contact', 0.6, 'yearly'),
     u('/conseils', 0.5, 'monthly'),
     ...ARTICLES.map((a) => ({ ...u(`/conseils/${a.slug}`, 0.5, 'yearly'), lastModified: a.date })),

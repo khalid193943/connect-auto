@@ -1693,3 +1693,9 @@ html:not([data-theme='dark']) .hlogo .hl-sombre, html[data-theme='dark'] .hlogo 
 .consent-btns .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.18); }
 .consent-reset { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (max-width: 640px) { .consent { flex-direction: column; align-items: stretch; bottom: calc(84px + env(safe-area-inset-bottom)); } .consent-btns .btn { flex: 1; justify-content: center; } }
+
+/* villes desservies (page À propos) */
+.zones { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.zones a { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+.zones a:hover { border-color: var(--accent); transform: translateY(-1px); }
+.zones small { color: var(--muted); font-size: 12px; }

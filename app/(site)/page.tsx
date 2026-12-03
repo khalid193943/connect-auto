@@ -12,6 +12,8 @@ import { CardRail } from '@/components/CardRail'
 import { OpenStatus } from '@/components/OpenStatus'
 import { SERVICE_ICONS, Stars, IconHandshake } from '@/components/icons'
 
+export const metadata = { alternates: { canonical: '/' } }
+
 export default async function Home() {
   const [s, services, vehicles, reviews] = await Promise.all([getSettings(), getServices(), getVehicles(), getReviews()])
   const img = s.images

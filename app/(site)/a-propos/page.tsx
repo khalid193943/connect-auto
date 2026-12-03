@@ -4,6 +4,8 @@ import { ArrowRight } from 'lucide-react'
 import { getServices, getSettings } from '@/lib/data'
 import { PageHero } from '@/components/PageHero'
 import { Slot } from '@/components/Slot'
+import { JsonLd } from '@/components/JsonLd'
+import { GARAGE_FAQ, AREAS, faqSchema } from '@/lib/geo'
 import { IconAccess, IconCardPay, IconHandshake, IconShield, IconVan, IconWrench } from '@/components/icons'
 
 export const metadata: Metadata = {
@@ -97,6 +99,35 @@ export default async function About() {
           </div>
         </div>
       </section>
+
+      <section className="wrap s6" aria-labelledby="faq-title">
+        <div className="s6-head">
+          <p className="eyebrow">Questions fréquentes</p>
+          <h2 id="faq-title" className="display h2">Ce que l’on nous demande le plus</h2>
+        </div>
+        <div className="faq" style={{ maxWidth: 860 }}>
+          {GARAGE_FAQ.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap s6" aria-labelledby="zones-title">
+        <div className="s6-head">
+          <p className="eyebrow">Près de chez vous</p>
+          <h2 id="zones-title" className="display h2">Un garage à 10 minutes de Nîmes</h2>
+        </div>
+        <p className="lead" style={{ maxWidth: 760 }}>Connect Auto accueille les particuliers, artisans et entreprises de Milhaud et de toute l’agglomération nîmoise, de la Vaunage à la Petite Camargue.</p>
+        <ul className="zones">
+          {AREAS.map((a) => (
+            <li key={a.slug}><Link href={`/garage/${a.slug}`}><b>{a.name}</b>{a.km ? <small>{a.km} km</small> : <small>sur place</small>}</Link></li>
+          ))}
+        </ul>
+      </section>
+      <JsonLd data={faqSchema(GARAGE_FAQ)} />
     </>
   )
 }
