@@ -1,4 +1,5 @@
 import type { Client, Doc, Lead, PriceItem, Review, Settings, Vehicle } from './types'
+import { GOOGLE_MAPS_URL, GOOGLE_REVIEW_URL } from './geo'
 import { SEED_SERVICES } from './seed-services'
 
 export { SEED_SERVICES }
@@ -33,8 +34,9 @@ export const SEED_SETTINGS: Settings = {
   announcement: '',
   announcementOn: false,
   googleRating: 4.3,
-  googleCount: 22,
-  googleUrl: 'https://www.google.com/maps/search/?api=1&query=Connect+Auto+1520+Route+de+N%C3%AEmes+30540+Milhaud',
+  googleCount: 23,
+  googleUrl: GOOGLE_MAPS_URL,
+  googleReviewUrl: GOOGLE_REVIEW_URL,
   leboncoinUrl: '',
   facebookUrl: '',
   instagramUrl: '',

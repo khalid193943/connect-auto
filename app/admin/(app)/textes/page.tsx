@@ -1,4 +1,5 @@
 import { requireSession } from '@/lib/auth'
+import { GOOGLE_REVIEW_URL } from '@/lib/geo'
 import { getSettings } from '@/lib/data'
 import { Back } from '@/components/admin/ui'
 import { ActionForm } from '@/components/admin/ActionForm'
@@ -62,7 +63,7 @@ export default async function Textes() {
             <label className="f"><span>Nombre d’avis</span><input name="googleCount" inputMode="numeric" defaultValue={s.googleCount} /></label>
           </div>
           <label className="f"><span>Lien de la fiche Google</span><input name="googleUrl" defaultValue={s.googleUrl} /></label>
-          <label className="f"><span>Lien « Écrire un avis » Google <small>(le QR code des cartes « Votre avis » y mène)</small></span><input name="googleReviewUrl" defaultValue={s.googleReviewUrl ?? ''} placeholder="https://g.page/r/…/review" /></label>
+          <label className="f"><span>Lien « Écrire un avis » Google <small>(le QR code des cartes « Votre avis » y mène ; déjà réglé sur la fiche « Connect auto » Milhaud, à changer seulement si Google vous donne un autre lien)</small></span><input name="googleReviewUrl" defaultValue={s.googleReviewUrl ?? ''} placeholder={GOOGLE_REVIEW_URL} /></label>
           <label className="f"><span>Page leboncoin</span><input name="leboncoinUrl" defaultValue={s.leboncoinUrl} placeholder="https://www.leboncoin.fr/boutique/…" /></label>
           <label className="f"><span>Facebook</span><input name="facebookUrl" defaultValue={s.facebookUrl} /></label>
           <label className="f"><span>Instagram</span><input name="instagramUrl" defaultValue={s.instagramUrl} /></label>

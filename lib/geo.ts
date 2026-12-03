@@ -1,7 +1,12 @@
 /** Référencement local (SEO) et visibilité dans les assistants IA (GEO) : villes desservies, FAQ du garage, coordonnées. */
 
-/** Coordonnées GPS du 1520 route de Nîmes, 30540 Milhaud (approx. centre de la zone d’activité ; corriger si besoin dans Réglages). */
-export const GEO = { latitude: 43.7905, longitude: 4.3118 }
+/** Coordonnées GPS de la fiche Google « Connect auto », 1520 route de Nîmes, 30540 Milhaud. */
+export const GEO = { latitude: 43.8018316, longitude: 4.3188165 }
+
+/** Identifiant Google du lieu (fiche « Connect auto », Milhaud) : sert au lien Maps et au lien « Écrire un avis ». */
+export const GOOGLE_PLACE_ID = 'ChIJ-5Xz7h4stBIRoYqVCOGmMJI'
+export const GOOGLE_MAPS_URL = `https://www.google.com/maps/place/?q=place_id:${GOOGLE_PLACE_ID}`
+export const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`
 
 /** Villes et quartiers desservis autour de Milhaud (ordre : distance). Utilisés pour les pages « près de chez vous » et les données structurées. */
 export const AREAS: { slug: string; name: string; km: number; blurb: string }[] = [
