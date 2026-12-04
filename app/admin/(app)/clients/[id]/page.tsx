@@ -70,7 +70,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
           <label className="f"><span>Notes (véhicules, préférences…)</span><textarea name="notes" defaultValue={c.notes} /></label>
         </div>
       </ActionForm>
-      {!isNew && <ConfirmButton action={deleteClient.bind(null, c.id!)} confirm="Confirmer la suppression">Supprimer la fiche</ConfirmButton>}
+      {!isNew && <ConfirmButton action={deleteClient.bind(null, c.id!)} title={`Supprimer la fiche de ${c.name} ?`} detail="Ses coordonnées et notes seront effacées. Ses devis et factures sont conservés, mais ne seront plus rattachés à une fiche." confirm="Oui, supprimer">Supprimer la fiche</ConfirmButton>}
     </main>
   )
 }

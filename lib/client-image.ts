@@ -42,3 +42,39 @@ export async function uploadPhoto(file: File, folder: string, payload: string, r
   if (!res.ok || !json.url) throw new Error(json.error || `Envoi impossible (erreur ${res.status}).`)
   return json.url
 }
+
+/**
+ * Comme uploadPhoto, avec la progression (0–100) et la possibilité d’annuler.
+ * Sert à l’espace garage pour afficher une barre sur chaque photo pendant l’envoi.
+ */
+export function uploadPhotoProgress(file: File, folder: string, payload: string, onProgress: (pct: number) => void): { promise: Promise<string>; abort: () => void } {
+  const xhr = new XMLHttpRequest()
+  const promise = (async () => {
+    let small = await shrink(file)
+    if (small.size > 3.8 * 1024 * 1024) small = await shrink(file, 1600, 0.75)
+    if (isHeic(small)) throw new Error('Format HEIC (iPhone) non lisible ici. Envoyez-la depuis le téléphone, ou exportez-la en JPEG.')
+    if (small.size > 4.2 * 1024 * 1024) throw new Error('Photo trop lourde (plus de 4 Mo), même après réduction.')
+    const fd = new FormData()
+    fd.append('file', small)
+    fd.append('folder', folder)
+    fd.append('scope', payload)
+    return new Promise<string>((resolve, reject) => {
+      xhr.open('POST', '/api/upload')
+      xhr.responseType = 'json'
+      xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100)) }
+      xhr.onerror = () => reject(new Error('Connexion interrompue pendant l’envoi.'))
+      xhr.onabort = () => reject(new Error('Envoi annulé.'))
+      xhr.ontimeout = () => reject(new Error('L’envoi a pris trop de temps (réseau lent).'))
+      xhr.timeout = 90_000
+      xhr.onload = () => {
+        const json = (xhr.response ?? {}) as { url?: string; error?: string }
+        if (xhr.status === 413) return reject(new Error('Photo trop lourde pour l’envoi.'))
+        if (xhr.status < 200 || xhr.status >= 300 || !json.url) return reject(new Error(json.error || `Envoi impossible (erreur ${xhr.status}).`))
+        onProgress(100)
+        resolve(json.url)
+      }
+      xhr.send(fd)
+    })
+  })()
+  return { promise, abort: () => { try { xhr.abort() } catch { /* pas encore parti */ } } }
+}

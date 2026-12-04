@@ -28,7 +28,7 @@ export default async function Avis() {
           {reviews.length ? reviews.sort((a, b) => b.date.localeCompare(a.date)).map((r) => (
             <div key={r.id} className="row" style={{ alignItems: 'flex-start' }}>
               <span className="main"><b>{r.author} · {'★'.repeat(r.rating)}</b><span style={{ whiteSpace: 'normal' }}>{r.text}</span><span>{dateShort(r.date)}</span></span>
-              <ConfirmButton className="b sm red" action={deleteReview.bind(null, r.id)} confirm="Retirer ?">Retirer</ConfirmButton>
+              <ConfirmButton className="b sm red" action={deleteReview.bind(null, r.id)} title={`Retirer l’avis de ${r.author} ?`} detail="Il ne sera plus affiché sur le site. L’avis reste visible sur Google, cela ne le supprime pas là-bas." confirm="Oui, retirer">Retirer</ConfirmButton>
             </div>
           )) : <p className="empty-a">Aucun avis affiché pour l’instant : le site montre la note Google et un lien vers les avis.</p>}
         </div>

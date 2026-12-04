@@ -107,7 +107,7 @@ export async function deleteVehicle(id: string) {
   await requirePerm('vehicules')
   await remove('vehicles', id)
   refreshSite()
-  redirect('/admin/vehicules')
+  redirect('/admin/vehicules?ok=supprime')
 }
 
 export async function deleteDemoData() {
@@ -116,7 +116,7 @@ export async function deleteDemoData() {
     for (const x of await list(col)) if ((x as { demo?: boolean }).demo) await remove(col, x.id)
   }
   refreshSite()
-  redirect('/admin')
+  redirect('/admin?ok=demo')
 }
 
 /* ---------------- Demandes ---------------- */
@@ -129,7 +129,7 @@ export async function setLeadStatus(id: string, status: Lead['status']) {
 export async function deleteLead(id: string) {
   await requirePerm('demandes')
   await remove('leads', id)
-  redirect('/admin/demandes')
+  redirect('/admin/demandes?ok=supprime')
 }
 export async function leadToClient(id: string) {
   await requirePerm('demandes')
@@ -169,7 +169,7 @@ export async function saveClient(_: R, fd: FormData): Promise<R> {
 export async function deleteClient(id: string) {
   await requirePerm('documents')
   await remove('clients', id)
-  redirect('/admin/clients')
+  redirect('/admin/clients?ok=supprime')
 }
 
 /* ---------------- Devis / bons de commande / factures ---------------- */
@@ -288,7 +288,7 @@ export async function deleteDoc(id: string) {
   const d = await get('docs', id)
   if (d && isLocked(d)) return
   await remove('docs', id)
-  redirect('/admin/documents')
+  redirect('/admin/documents?ok=supprime')
 }
 
 /* ---------------- Services & tarifs ---------------- */

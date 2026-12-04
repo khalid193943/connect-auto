@@ -63,12 +63,12 @@ export default async function Demande({ params }: { params: Promise<{ id: string
           <Link href={`/admin/documents/nouveau?type=devis&lead=${l.id}`} className="b sm"><FileText /> Faire un devis</Link>
         </div>
         {status !== 'traitee' ? (
-          <ActButton className="b dark full" action={setLeadStatus.bind(null, l.id, 'traitee')}>Marquer comme traitée</ActButton>
+          <ActButton className="b dark full" action={setLeadStatus.bind(null, l.id, 'traitee')} done="Demande marquée comme traitée.">Marquer comme traitée</ActButton>
         ) : (
-          <ActButton className="b full" action={setLeadStatus.bind(null, l.id, 'en_cours')}>Remettre à traiter</ActButton>
+          <ActButton className="b full" action={setLeadStatus.bind(null, l.id, 'en_cours')} done="Demande remise à traiter.">Remettre à traiter</ActButton>
         )}
       </div>
-      <ConfirmButton action={deleteLead.bind(null, l.id)} confirm="Confirmer la suppression">Supprimer la demande</ConfirmButton>
+      <ConfirmButton action={deleteLead.bind(null, l.id)} title={`Supprimer la demande de ${l.name} ?`} detail="Le message, le téléphone et les photos envoyées seront effacés. Si c’est réglé, préférez « Marquer comme traitée » : la demande reste dans l’historique." confirm="Oui, supprimer">Supprimer la demande</ConfirmButton>
     </main>
   )
 }

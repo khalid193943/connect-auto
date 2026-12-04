@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { ArrowRight, Car, FilePlus2, Inbox, Info, Plus, ReceiptEuro } from 'lucide-react'
+import { ArrowRight, CalendarDays, Camera, Car, CheckCircle2, ChevronRight, Clock, Euro, FilePlus2, FileText, Inbox, Info, Plus, ReceiptEuro } from 'lucide-react'
+import { buildTodos, type Todo } from '@/lib/todo'
 import { can, requireSession } from '@/lib/auth'
 import { HAS_BLOB, HAS_DB, list } from '@/lib/store'
 import { LeadRow, VehicleRow } from '@/components/admin/ui'
@@ -22,6 +23,9 @@ export default async function Dashboard() {
   const recentLeads = [...leads].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5)
   const lastVehicles = [...vehicles].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 5)
   const s = (n: number) => (n > 1 ? 's' : '')
+  const todos = buildTodos(vehicles, leads, docs).filter((x) => can(me, x.perm))
+  const hot = todos.filter((x) => x.level === 'hot').length
+  const ICON: Record<Todo['icon'], React.ReactNode> = { inbox: <Inbox />, calendar: <CalendarDays />, camera: <Camera />, clock: <Clock />, file: <FileText />, euro: <Euro /> }
 
   return (
     <main className="adm-main wide">
@@ -34,6 +38,22 @@ export default async function Dashboard() {
         <p className="banner warn"><Info /> <span>Version de démonstration : tout fonctionne, mais rien n’est conservé tant que la base de données n’est pas branchée.</span></p>
       )}
       {HAS_DB && !HAS_BLOB && <p className="banner warn"><Info /> <span>Le stockage des photos (Vercel Blob) n’est pas encore activé.</span></p>}
+
+      <section className="card flat todo">
+        <div className="card-head">
+          <h2>À faire aujourd’hui {hot > 0 && <span className="n">{hot}</span>}</h2>
+          <span className="hint" style={{ margin: 0 }}>{todos.length ? `${todos.length} point${s(todos.length)}` : ''}</span>
+        </div>
+        {todos.length ? todos.map((x) => (
+          <Link key={x.key} href={x.href} className={`todo-row ${x.level}`}>
+            <span className="todo-ic">{ICON[x.icon]}</span>
+            <span className="todo-tx"><b>{x.title}</b><span>{x.sub}</span></span>
+            <ChevronRight className="chev" />
+          </Link>
+        )) : (
+          <p className="todo-done"><CheckCircle2 /> Rien d’urgent : les demandes sont traitées, les annonces ont leurs photos, les factures sont à jour.</p>
+        )}
+      </section>
 
       <div className="kpis">
         {can(me, 'demandes') && <Link href="/admin/demandes" className={`kpi ${fresh.length ? 'hot' : ''}`}>
@@ -74,7 +94,7 @@ export default async function Dashboard() {
         <div className="card danger-zone">
           <h2>Fiches d’exemple</h2>
           <p className="hint">{demoCount} éléments d’exemple (demandes, clients, devis) servent à montrer l’outil. Supprimez-les quand vous démarrez pour de vrai.</p>
-          <ConfirmButton action={deleteDemoData} confirm="Oui, tout supprimer">Supprimer les exemples</ConfirmButton>
+          <ConfirmButton action={deleteDemoData} title="Supprimer toutes les fiches d’exemple ?" detail={`${demoCount} éléments de démonstration (véhicules, demandes, clients, devis) seront retirés. Vos propres fiches ne sont pas touchées.`} confirm="Oui, tout supprimer">Supprimer les exemples</ConfirmButton>
         </div>
       )}
     </main>

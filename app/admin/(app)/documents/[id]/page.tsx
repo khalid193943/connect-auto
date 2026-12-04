@@ -70,15 +70,15 @@ export default async function DocPage({ params, searchParams }: { params: Promis
           {d.type === 'facture' && !d.number ? (
             <>
               <p className="banner info" style={{ margin: 0 }}>Brouillon : vérifiez les lignes, puis émettez la facture. Elle reçoit alors son numéro définitif et ne peut plus être modifiée.</p>
-              <ConfirmButton className="b dark full" action={emitInvoice.bind(null, d.id!)} confirm="Confirmer : émettre la facture"><Stamp /> Émettre la facture</ConfirmButton>
+              <ConfirmButton className="b dark full" tone="neutral" action={emitInvoice.bind(null, d.id!)} title="Émettre cette facture ?" detail="Elle reçoit un numéro définitif et ne pourra plus être modifiée ni supprimée (obligation légale). En cas d’erreur, il faudra faire un avoir." confirm="Oui, émettre la facture"><Stamp /> Émettre la facture</ConfirmButton>
             </>
           ) : (
             <ShareDoc id={d.id!} token={d.token!} phone={d.client?.phone} label={label.toLowerCase()} filename={`${d.number}.pdf`} />
           )}
           {d.type === 'devis' && (
             <div className="actions">
-              <ActButton action={setDocStatus.bind(null, d.id!, 'envoye')} className={`b sm ${d.status === 'envoye' ? 'dark' : ''}`}><Send /> Envoyé</ActButton>
-              <ActButton action={setDocStatus.bind(null, d.id!, 'accepte')} className={`b sm ${d.status === 'accepte' ? 'pri' : ''}`}><BadgeCheck /> Accepté</ActButton>
+              <ActButton action={setDocStatus.bind(null, d.id!, 'envoye')} done="Marqué comme envoyé." className={`b sm ${d.status === 'envoye' ? 'dark' : ''}`}><Send /> Envoyé</ActButton>
+              <ActButton action={setDocStatus.bind(null, d.id!, 'accepte')} done="Marqué comme accepté." className={`b sm ${d.status === 'accepte' ? 'pri' : ''}`}><BadgeCheck /> Accepté</ActButton>
             </div>
           )}
           {d.type !== 'facture' && (
@@ -89,7 +89,7 @@ export default async function DocPage({ params, searchParams }: { params: Promis
           )}
           {d.type === 'facture' && d.status === 'emise' && (
             <div className="actions three">
-              {['Carte', 'Virement', 'Espèces'].map((m) => <ActButton key={m} className="b sm pri" action={markPaid.bind(null, d.id!, m)}>Payée · {m}</ActButton>)}
+              {['Carte', 'Virement', 'Espèces'].map((m) => <ActButton key={m} className="b sm pri" action={markPaid.bind(null, d.id!, m)} done={`Facture marquée payée (${m.toLowerCase()}).`}>Payée · {m}</ActButton>)}
             </div>
           )}
           {d.status === 'payee' && <p className="banner ok" style={{ margin: 0 }}>Payée le {dateFr(d.paidAt!)}{d.paymentMethod ? ` par ${d.paymentMethod.toLowerCase()}` : ''}.</p>}
@@ -121,7 +121,7 @@ export default async function DocPage({ params, searchParams }: { params: Promis
         </ActionForm>
       )}
 
-      {!isNew && !locked && <ConfirmButton action={deleteDoc.bind(null, d.id!)} confirm="Confirmer la suppression">Supprimer ce document</ConfirmButton>}
+      {!isNew && !locked && <ConfirmButton action={deleteDoc.bind(null, d.id!)} title={`Supprimer ${label.toLowerCase()} ${d.number || '(brouillon)'} ?`} detail="Le document et son lien de partage seront effacés définitivement." confirm="Oui, supprimer">Supprimer ce document</ConfirmButton>}
     </main>
   )
 }

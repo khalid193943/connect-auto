@@ -7,6 +7,7 @@ import { Back } from '@/components/admin/ui'
 import { ActionForm, ConfirmButton, ActButton } from '@/components/admin/ActionForm'
 import { PhotoManager } from '@/components/admin/PhotoManager'
 import { PlateLookup } from '@/components/admin/PlateLookup'
+import { Draft } from '@/components/admin/Draft'
 import { plateLookupEnabled } from '@/lib/plate'
 import { deleteVehicle, saveVehicle, setVehicleStatus } from '../../../actions'
 import { CATEGORIES } from '@/lib/site'
@@ -32,9 +33,9 @@ export default async function EditVehicle({ params }: { params: Promise<{ id: st
         <div className="card">
           <h2>Statut rapide</h2>
           <div className="actions three">
-            <ActButton className={`b sm ${v.status === 'disponible' ? 'pri' : ''}`} action={setVehicleStatus.bind(null, v.id!, 'disponible')}>En vente</ActButton>
-            <ActButton className={`b sm ${v.status === 'reserve' ? 'dark' : ''}`} action={setVehicleStatus.bind(null, v.id!, 'reserve')}>Réservé</ActButton>
-            <ActButton className={`b sm ${v.status === 'vendu' ? 'dark' : ''}`} action={setVehicleStatus.bind(null, v.id!, 'vendu')}>Vendu</ActButton>
+            <ActButton className={`b sm ${v.status === 'disponible' ? 'pri' : ''}`} action={setVehicleStatus.bind(null, v.id!, 'disponible')} done="Remis en vente. Le site est à jour.">En vente</ActButton>
+            <ActButton className={`b sm ${v.status === 'reserve' ? 'dark' : ''}`} action={setVehicleStatus.bind(null, v.id!, 'reserve')} done="Marqué réservé. Le site est à jour.">Réservé</ActButton>
+            <ActButton className={`b sm ${v.status === 'vendu' ? 'dark' : ''}`} action={setVehicleStatus.bind(null, v.id!, 'vendu')} done="Marqué vendu. Le site est à jour.">Vendu</ActButton>
           </div>
           <div className="actions">
             <a href={`/occasions/${v.category}/${v.slug}`} target="_blank" className="b sm"><ExternalLink /> Voir l’annonce</a>
@@ -43,8 +44,21 @@ export default async function EditVehicle({ params }: { params: Promise<{ id: st
         </div>
       )}
 
-      <ActionForm action={saveVehicle} label={isNew ? 'Publier l’annonce' : 'Enregistrer'}>
+      <ActionForm
+        action={saveVehicle}
+        label={isNew ? 'Publier l’annonce' : 'Enregistrer'}
+        gates={[
+          // pas de publication sans l’essentiel ; la photo n’est exigée que pour une nouvelle annonce (et quand l’envoi de photos est actif)
+          ...(isNew && HAS_BLOB ? [{ name: 'photos', label: 'au moins 1 photo', min: 1 }] : []),
+          { name: 'brand', label: 'la marque' },
+          { name: 'model', label: 'le modèle' },
+          { name: 'price', label: 'le prix' },
+          { name: 'year', label: 'l’année' },
+          { name: 'photos_busy', label: 'la fin de l’envoi des photos', busy: true },
+        ]}
+      >
         <input type="hidden" name="id" value={isNew ? '' : v.id} />
+        <Draft storageKey={`vehicule:${isNew ? 'nouveau' : v.id}`} />
         {isNew && <PlateLookup enabled={plateLookupEnabled()} />}
         <div className="card">
           <h2>Photos</h2>
@@ -138,7 +152,12 @@ export default async function EditVehicle({ params }: { params: Promise<{ id: st
         <div className="card danger-zone">
           <h2>Supprimer l’annonce</h2>
           <p className="hint">Pour un véhicule vendu, préférez le statut « Vendu » : l’annonce reste visible comme référence.</p>
-          <ConfirmButton action={deleteVehicle.bind(null, v.id!)} confirm="Confirmer la suppression">Supprimer ce véhicule</ConfirmButton>
+          <ConfirmButton
+            action={deleteVehicle.bind(null, v.id!)}
+            title={`Supprimer ${v.brand} ${v.model} (${v.ref}) ?`}
+            detail={`L’annonce disparaît du site immédiatement${(v.photos ?? []).length ? ` et ses ${(v.photos ?? []).length} photo${(v.photos ?? []).length > 1 ? 's sont perdues' : ' est perdue'}` : ''}. Les informations d’achat du registre sont effacées aussi. Cette action ne peut pas être annulée.`}
+            confirm="Oui, supprimer l’annonce"
+          >Supprimer ce véhicule</ConfirmButton>
         </div>
       )}
     </main>
