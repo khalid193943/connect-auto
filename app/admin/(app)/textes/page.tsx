@@ -86,6 +86,9 @@ export default async function Textes() {
               <label className="f"><span>N° de TVA intracommunautaire</span><input name="vat" defaultValue={s.legal.vat} placeholder="FR…" /></label>
               <label className="f"><span>Directeur de la publication</span><input name="director" defaultValue={s.legal.director} placeholder="Prénom Nom" /></label>
               <label className="f"><span>IBAN (affiché sur les factures)</span><input name="iban" defaultValue={s.iban} /></label>
+              <label className="f"><span>Médiateur de la consommation : nom <small>(obligatoire : l’organisme auquel le garage adhère, ex. « Médiateur du Conseil National des Professions de l’Automobile »)</small></span><input name="mediatorName" defaultValue={s.legal.mediatorName ?? ''} placeholder="Nom de l’organisme de médiation" /></label>
+              <label className="f"><span>Médiateur : site internet</span><input name="mediatorUrl" defaultValue={s.legal.mediatorUrl ?? ''} placeholder="https://…" /></label>
+              <label className="f"><span>Médiateur : adresse postale</span><input name="mediatorAddress" defaultValue={s.legal.mediatorAddress ?? ''} placeholder="Adresse pour saisir le médiateur par courrier" /></label>
               <label className="f"><span>Mentions en bas des factures</span><textarea name="docFooter" defaultValue={s.docFooter} /></label>
             </div>
           </ActionForm>

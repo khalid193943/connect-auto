@@ -8,7 +8,9 @@ import { eur, km, num, priceHT, telHref, waHref } from '@/lib/format'
 import { Gallery } from '@/components/Gallery'
 import { LeadForm } from '@/components/LeadForm'
 import { PageHero } from '@/components/PageHero'
-import { StatusTag, VehicleCard, vehicleHref } from '@/components/VehicleCard'
+import { isNew, StatusTag, VehicleCard, vehicleHref } from '@/components/VehicleCard'
+import { VehicleTools } from '@/components/VehicleTools'
+import { monthly, FINANCE } from '@/lib/finance'
 import { JsonLd } from '@/components/JsonLd'
 import { IconHandshake, IconShield, IconWrench } from '@/components/icons'
 import { HAS_BLOB } from '@/lib/store'
@@ -47,6 +49,27 @@ export default async function VehiclePage({ params }: Params) {
   const name = `${v.brand} ${v.model}`
   const similar = all.filter((x) => x.id !== v.id && x.category === v.category && x.status !== 'vendu').slice(0, 4)
   const wa = waHref(s.whatsapp, `Bonjour, je suis intéressé par le ${name} ${v.version} (${v.year}, réf. ${v.ref}) vu sur votre site. Est-il toujours disponible ?`)
+
+  const pm = v.status === 'vendu' ? 0 : monthly(v.price)
+  const year = new Date().getFullYear()
+  const eq = v.equipment.map((e) => e.toLowerCase())
+  const hasEq = (...k: string[]) => eq.some((e) => k.some((x) => e.includes(x)))
+  /** Atouts lisibles en 3 secondes, déduits de la fiche. */
+  const perks = [
+    'Révisé et contrôlé dans notre atelier',
+    'Garantie légale 2 ans (défauts présumés 12 mois)',
+    v.vatRecoverable && 'TVA récupérable pour les pros',
+    v.km < 80_000 && 'Faible kilométrage',
+    v.year >= year - 3 && 'Modèle récent',
+    v.gearbox === 'Automatique' && 'Boîte automatique',
+    v.critair && ['0', '1', '2'].includes(v.critair) && `Crit’Air ${v.critair}`,
+    hasEq('attelage') && 'Attelage',
+    hasEq('clim') && 'Climatisation',
+    hasEq('gps', 'navigation', 'carplay', 'android auto') && 'GPS / CarPlay',
+    hasEq('radar', 'caméra', 'camera') && 'Aide au stationnement',
+    hasEq('cloison') && 'Cloison de séparation',
+    v.seats && v.seats >= 6 && `${v.seats} places`,
+  ].filter((x): x is string => typeof x === 'string')
 
   const specs: [string, string | undefined][] = [
     ['Année', String(v.year)],
@@ -115,6 +138,7 @@ export default async function VehiclePage({ params }: Params) {
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <span className="tag">{c.singular}</span>
               <StatusTag v={v} />
+              {isNew(v) && <span className="tag new">Nouveau</span>}
               {v.vatRecoverable && <span className="tag green">TVA récupérable</span>}
               {v.demo && <span className="tag ghost">Annonce exemple</span>}
             </div>
@@ -126,9 +150,18 @@ export default async function VehiclePage({ params }: Params) {
               <b className="num">{eur(v.price)}</b>
               <span className="muted small">{v.vatRecoverable ? <>Soit <b style={{ color: 'var(--accent)' }}>{eur(priceHT(v.price))} HT</b>, TVA récupérable</> : 'Prix TTC'}</span>
             </div>
+            {pm > 0 && (
+              <p className="vd-monthly">
+                <span>ou environ <b className="num">{num(pm)} €</b>/mois<sup>*</sup></span>
+                <small>sur {FINANCE.months} mois · simulation indicative, hors assurance, sous réserve d’acceptation du dossier par un organisme de financement. <Link href="/contact?sujet=financement" style={{ textDecoration: 'underline' }}>Demander une étude</Link></small>
+              </p>
+            )}
             <div className="veh-specs">
               <span>{v.year}</span><span>{num(v.km)} km</span><span>{v.fuel}</span><span>{v.gearbox}</span>
             </div>
+            <ul className="perks" aria-label="Points forts">
+              {perks.slice(0, 7).map((x) => <li key={x}><Check /> {x}</li>)}
+            </ul>
             {v.status === 'vendu' ? (
               <div className="vd-actions">
                 <p className="muted" style={{ margin: 0 }}>Ce véhicule a trouvé preneur. Nous pouvons vous en trouver un similaire.</p>
@@ -143,6 +176,7 @@ export default async function VehiclePage({ params }: Params) {
                 </div>
               </div>
             )}
+            <VehicleTools id={v.id} title={`${name} ${v.version} ${v.year} · ${eur(v.price)}`} url={SITE_URL + vehicleHref(v)} />
             <div className="assure">
               <div><IconShield /><span><b>Garantie légale de conformité</b> de 2 ans pour les particuliers, défauts présumés pendant 12 mois.</span></div>
               <div><IconHandshake /><span><b>Reprise possible</b> de votre véhicule actuel. <Link href="/reprise" style={{ textDecoration: 'underline' }}>Estimer</Link></span></div>

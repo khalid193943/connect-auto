@@ -6,6 +6,7 @@ import { submitLead } from '@/app/actions'
 import type { RequestType } from '@/lib/types'
 import { uploadPhoto } from '@/lib/client-image'
 import { waHref } from '@/lib/format'
+import { PlateFill } from './PlateFill'
 
 export type FieldDef = {
   name: string
@@ -21,7 +22,7 @@ export type FieldDef = {
 
 export function LeadForm({
   type, fields = [], withPhotos = false, uploads = false, vehicleId, submitLabel = 'Envoyer ma demande',
-  title, intro, whatsapp, messageLabel = 'Votre message', messagePlaceholder, compact,
+  title, intro, whatsapp, messageLabel = 'Votre message', messagePlaceholder, compact, plate = false,
 }: {
   type: RequestType
   fields?: FieldDef[]
@@ -35,6 +36,8 @@ export function LeadForm({
   messageLabel?: string
   messagePlaceholder?: string
   compact?: boolean
+  /** affiche le champ « plaque » qui pré-remplit le formulaire (reprise) */
+  plate?: boolean
 }) {
   const [pending, start] = useTransition()
   const [done, setDone] = useState(false)
@@ -59,6 +62,8 @@ export function LeadForm({
       return
     }
     const values: Record<string, string> = {}
+    const immat = String(fd.get('immat') ?? '').trim()
+    if (immat) values['Immatriculation'] = immat
     for (const f of fields) {
       values[f.label] = f.type === 'chips' ? (chips[f.name] ?? []).join(', ') : String(fd.get(f.name) ?? '')
     }
@@ -120,6 +125,7 @@ export function LeadForm({
       {title && <h3 className="display h3" style={{ margin: 0 }}>{title}</h3>}
       {intro && <p className="muted" style={{ margin: 0 }}>{intro}</p>}
       <div className="form-grid">
+        {plate && <PlateFill />}
         {fields.map((f) => (
           <div key={f.name} className={`field ${f.full || f.type === 'textarea' || f.type === 'chips' ? 'full' : ''}`}>
             <span>{f.label}{f.required && <i> *</i>}</span>

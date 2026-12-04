@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { getVehicles } from '@/lib/data'
 import { Catalogue } from '@/components/Catalogue'
 import { PageHero } from '@/components/PageHero'
+import { StockAlert } from '@/components/StockAlert'
+import { getSettings } from '@/lib/data'
 
 export const metadata: Metadata = {
   title: 'Véhicules d’occasion à Milhaud, près de Nîmes',
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Occasions() {
-  const vehicles = await getVehicles()
+  const [vehicles, s] = await Promise.all([getVehicles(), getSettings()])
   return (
     <>
       <PageHero
@@ -28,18 +30,7 @@ export default async function Occasions() {
           <Catalogue vehicles={vehicles} />
         </Suspense>
       </section>
-      <section className="section tight wrap" style={{ borderTop: '1px solid var(--line)' }}>
-        <div className="split">
-          <h2 className="display h3" style={{ fontSize: 'clamp(26px,2.6vw,44px)' }}>Vous ne trouvez pas <span className="accent">le bon véhicule ?</span></h2>
-          <div className="stack">
-            <p className="muted" style={{ margin: 0 }}>
-              Notre stock évolue chaque semaine et certains véhicules partent avant d’être mis en ligne. Dites-nous ce que vous cherchez :
-              type, budget, kilométrage. Nous vous prévenons dès qu’un véhicule correspond.
-            </p>
-            <Link href="/contact?sujet=recherche" className="btn btn-accent">Lancer une recherche</Link>
-          </div>
-        </div>
-      </section>
+      <StockAlert whatsapp={s.whatsapp} />
     </>
   )
 }

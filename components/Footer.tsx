@@ -67,6 +67,7 @@ export function Footer({ s, services }: { s: Settings; services: Service[] }) {
         <nav aria-label="Informations légales">
           <Link href="/mentions-legales">Mentions légales</Link>
           <Link href="/confidentialite">Confidentialité</Link>
+          <Link href="/conditions-de-vente">Conditions de vente</Link>
           <Link href="/tarifs">Tarifs</Link>
           <Link href="/admin">Espace garage</Link>
         </nav>

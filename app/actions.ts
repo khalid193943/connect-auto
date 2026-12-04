@@ -23,7 +23,7 @@ export async function submitLead(input: LeadInput): Promise<{ ok: boolean; error
   const phone = clean(input.phone, 40)
   if (name.length < 2) return { ok: false, error: 'Indiquez votre nom.' }
   if (phone.replace(/\D/g, '').length < 9) return { ok: false, error: 'Indiquez un numéro de téléphone valide.' }
-  const types: RequestType[] = ['reprise', 'rdv', 'contact', 'vehicule']
+  const types: RequestType[] = ['reprise', 'rdv', 'contact', 'vehicule', 'alerte']
   const type = types.includes(input.type) ? input.type : 'contact'
   const fields: Record<string, string> = {}
   for (const [k, v] of Object.entries(input.fields ?? {}).slice(0, 20)) {

@@ -28,10 +28,11 @@ export default async function Reprise() {
         <div className="split wide-left">
           <LeadForm
             type="reprise"
+            plate
             withPhotos
             uploads={HAS_BLOB}
             title="Estimer mon véhicule"
-            intro="Plus vos photos sont nettes (avant, arrière, côtés, intérieur, compteur), plus notre proposition sera précise."
+            intro="Tapez votre plaque : le formulaire se remplit tout seul. Ajoutez le kilométrage et quelques photos nettes (avant, arrière, côtés, intérieur, compteur), on vous rappelle avec une proposition."
             whatsapp={s.whatsapp}
             messageLabel="État général, défauts, entretien récent"
             messagePlaceholder="Ex. distribution faite à 120 000 km, petite rayure porte arrière…"

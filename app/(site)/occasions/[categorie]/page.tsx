@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { getVehicles } from '@/lib/data'
+import { getSettings, getVehicles } from '@/lib/data'
+import { StockAlert } from '@/components/StockAlert'
 import { CATEGORIES, catOf } from '@/lib/site'
 import { Catalogue } from '@/components/Catalogue'
 import { PageHero } from '@/components/PageHero'
@@ -54,7 +55,7 @@ const SEO: Record<Category, { h: string; p: string[] }> = {
 export default async function CategoryPage({ params }: { params: Promise<{ categorie: string }> }) {
   const c = catOf((await params).categorie)
   if (!c) notFound()
-  const vehicles = await getVehicles()
+  const [vehicles, st] = await Promise.all([getVehicles(), getSettings()])
   const seo = SEO[c.key]
   return (
     <>
@@ -71,6 +72,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <Catalogue vehicles={vehicles} category={c.key} />
         </Suspense>
       </section>
+      <StockAlert whatsapp={st.whatsapp} category={c.key} />
       <section className="section tight wrap" style={{ borderTop: '1px solid var(--line)' }}>
         <div className="split">
           <h2 className="display h3" style={{ fontSize: 'clamp(26px,2.6vw,44px)' }}>{seo.h}</h2>

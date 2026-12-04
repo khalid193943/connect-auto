@@ -26,5 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...ARTICLES.map((a) => ({ ...u(`/conseils/${a.slug}`, 0.5, 'yearly'), lastModified: a.date })),
     u('/mentions-legales', 0.1, 'yearly'),
     u('/confidentialite', 0.1, 'yearly'),
+    u('/conditions-de-vente', 0.2, 'yearly'),
   ]
 }

@@ -89,6 +89,15 @@ export function buildTodos(vehicles: Vehicle[], leads: Lead[], docs: Doc[], now 
     href: '/admin/vehicules?f=anciens',
   })
 
+  // Clients en attente d’un véhicule (alertes stock) : à rappeler quand quelque chose rentre
+  const alerts = leads.filter((l) => l.type === 'alerte' && l.status !== 'traitee')
+  if (alerts.length) out.push({
+    key: 'alerts', level: 'cool', icon: 'inbox', perm: 'demandes',
+    title: `${alerts.length} ${pl(alerts.length, 'client attend', 'clients attendent')} un véhicule`,
+    sub: alerts.slice(0, 3).map((l) => l.fields?.['Véhicule recherché'] || l.name).join(', ') + ' · À rappeler dès qu’un véhicule correspond',
+    href: '/admin/demandes?f=alerte',
+  })
+
   const rank = { hot: 0, warm: 1, cool: 2 }
   return out.sort((a, b) => rank[a.level] - rank[b.level])
 }

@@ -4,7 +4,7 @@ import type { Lead, Vehicle } from '@/lib/types'
 import { CATEGORY_ICONS } from '@/components/icons'
 import { eur, km } from '@/lib/format'
 
-export const LEAD_TYPE: Record<Lead['type'], string> = { reprise: 'Reprise', rdv: 'Rendez-vous / devis', contact: 'Contact', vehicule: 'Intérêt véhicule' }
+export const LEAD_TYPE: Record<Lead['type'], string> = { reprise: 'Reprise', rdv: 'Rendez-vous / devis', contact: 'Contact', vehicule: 'Intérêt véhicule', alerte: 'Alerte stock' }
 export const LEAD_STATUS: Record<Lead['status'], [string, string]> = { nouvelle: ['Nouvelle', 'red'], en_cours: ['En cours', 'orange'], traitee: ['Traitée', 'green'] }
 export const V_STATUS: Record<Vehicle['status'], [string, string]> = { disponible: ['En vente', 'green'], reserve: ['Réservé', 'orange'], vendu: ['Vendu', 'grey'] }
 
@@ -50,7 +50,7 @@ export function LeadRow({ l }: { l: Lead }) {
     <Link href={`/admin/demandes/${l.id}`} className={`row ${l.status === 'nouvelle' ? 'unread' : ''}`}>
       <span className="main">
         <b>{l.name}</b>
-        <span>{LEAD_TYPE[l.type]} · {l.fields['Véhicule'] || l.fields['Marque et modèle'] || l.fields['Prestation'] || l.fields['Prestations'] || l.message || l.phone}</span>
+        <span>{LEAD_TYPE[l.type]} · {l.fields['Véhicule'] || l.fields['Véhicule recherché'] || l.fields['Marque et modèle'] || l.fields['Prestation'] || l.fields['Prestations'] || l.message || l.phone}</span>
       </span>
       <span className="end">
         <span className="small" style={{ color: 'var(--a-muted)' }}>{ago(l.createdAt)}</span>

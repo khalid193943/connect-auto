@@ -2,7 +2,8 @@
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
-import { SlidersHorizontal, X } from 'lucide-react'
+import { Heart, SlidersHorizontal, X } from 'lucide-react'
+import { useFavs } from '@/lib/favs'
 import type { Category, Vehicle } from '@/lib/types'
 import { CATEGORIES } from '@/lib/site'
 import { VehicleCard } from './VehicleCard'
@@ -22,6 +23,7 @@ export function Catalogue({ vehicles, category }: { vehicles: Vehicle[]; categor
   const router = useRouter()
   const path = usePathname()
   const [open, setOpen] = useState(false)
+  const { favs } = useFavs()
 
   // Lien venant de la recherche rapide de l’accueil : /occasions?cat=utilitaires&…
   useEffect(() => {
@@ -48,6 +50,7 @@ export function Catalogue({ vehicles, category }: { vehicles: Vehicle[]; categor
     q: sp.get('q') ?? '',
     tri: (sp.get('tri') as SortKey) || 'recent',
     vendus: sp.get('vendus') ?? '',
+    fav: sp.get('fav') ?? '',
   }
 
   const set = (k: string, v: string) => {
@@ -68,6 +71,7 @@ export function Catalogue({ vehicles, category }: { vehicles: Vehicle[]; categor
         (!f.km || v.km <= Number(f.km)) &&
         (!f.annee || v.year >= Number(f.annee)) &&
         (f.vendus !== 'non' || v.status !== 'vendu') &&
+        (!f.fav || favs.includes(v.id)) &&
         (!q || `${v.brand} ${v.model} ${v.version} ${v.ref}`.toLowerCase().includes(q)),
     )
     const rank = { disponible: 0, reserve: 1, vendu: 2 }
@@ -79,9 +83,9 @@ export function Catalogue({ vehicles, category }: { vehicles: Vehicle[]; categor
       annee: (a, b) => b.year - a.year,
     }
     return out.sort((a, b) => rank[a.status] - rank[b.status] || (by[f.tri] ?? by.recent)(a, b))
-  }, [pool, f.q, f.marque, f.carburant, f.boite, f.prix, f.km, f.annee, f.tri, f.vendus])
+  }, [pool, f.q, f.marque, f.carburant, f.boite, f.prix, f.km, f.annee, f.tri, f.vendus, f.fav, favs])
 
-  const active = ['marque', 'carburant', 'boite', 'prix', 'km', 'annee', 'q', 'vendus'].filter((k) => (f as Record<string, string>)[k]).length
+  const active = ['marque', 'carburant', 'boite', 'prix', 'km', 'annee', 'q', 'vendus', 'fav'].filter((k) => (f as Record<string, string>)[k]).length
   const maxPrice = Math.max(5000, ...pool.map((v) => v.price))
   const priceSteps = [5000, 8000, 10000, 15000, 20000, 25000, 30000, 40000, 60000].filter((p) => p < maxPrice + 10000)
 
@@ -94,6 +98,11 @@ export function Catalogue({ vehicles, category }: { vehicles: Vehicle[]; categor
             {c.label} ({vehicles.filter((v) => v.category === c.key).length})
           </Link>
         ))}
+        {(favs.length > 0 || f.fav) && (
+          <button type="button" className={`chip chip-fav ${f.fav ? 'on' : ''}`} onClick={() => set('fav', f.fav ? '' : '1')} aria-pressed={!!f.fav}>
+            <Heart size={15} /> Mes favoris ({favs.filter((id) => vehicles.some((v) => v.id === id)).length})
+          </button>
+        )}
       </div>
       <div className="catalog">
         {open && <div className="scrim" onClick={() => setOpen(false)} />}
@@ -182,9 +191,19 @@ export function Catalogue({ vehicles, category }: { vehicles: Vehicle[]; categor
             </div>
           ) : (
             <div className="empty">
-              <p style={{ margin: 0 }}>Aucun véhicule ne correspond à ces critères pour le moment.</p>
-              <p style={{ margin: 0 }} className="small">Notre stock bouge chaque semaine : dites-nous ce que vous cherchez, on vous prévient.</p>
-              <Link className="btn btn-accent btn-sm" href="/contact?sujet=recherche">Je cherche un véhicule</Link>
+              {f.fav ? (
+                <>
+                  <p style={{ margin: 0 }}>Aucun favori pour l’instant.</p>
+                  <p style={{ margin: 0 }} className="small">Touchez le cœur sur un véhicule pour le mettre de côté et le retrouver ici, même après avoir fermé la page.</p>
+                  <button type="button" className="btn btn-accent btn-sm" onClick={() => set('fav', '')}>Voir tout le stock</button>
+                </>
+              ) : (
+                <>
+                  <p style={{ margin: 0 }}>Aucun véhicule ne correspond à ces critères pour le moment.</p>
+                  <p style={{ margin: 0 }} className="small">Notre stock bouge chaque semaine : dites-nous ce que vous cherchez, on vous prévient dès qu’il arrive.</p>
+                  <Link className="btn btn-accent btn-sm" href="#alerte">Me prévenir quand il arrive</Link>
+                </>
+              )}
             </div>
           )}
         </div>

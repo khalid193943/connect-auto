@@ -47,7 +47,7 @@ export interface Vehicle {
   updatedAt: string
 }
 
-export type RequestType = 'reprise' | 'rdv' | 'contact' | 'vehicule'
+export type RequestType = 'reprise' | 'rdv' | 'contact' | 'vehicule' | 'alerte'
 export type RequestStatus = 'nouvelle' | 'en_cours' | 'traitee'
 
 export interface Lead {
@@ -182,7 +182,7 @@ export interface Settings {
   images: Record<string, string>
   /** logos officiels des marques (fichiers envoyés depuis l’admin) */
   brandLogos?: Record<string, string>
-  legal: { company: string; capital: string; rcs: string; siret: string; vat: string; director: string; naf: string }
+  legal: { company: string; capital: string; rcs: string; siret: string; vat: string; director: string; naf: string; /** médiateur de la consommation (obligatoire pour la vente aux particuliers) */ mediatorName?: string; mediatorUrl?: string; mediatorAddress?: string }
   docFooter: string
   iban?: string
 }

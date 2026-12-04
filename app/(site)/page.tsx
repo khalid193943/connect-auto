@@ -101,6 +101,16 @@ export default async function Home() {
         </CardRail>
       </section>
 
+      {/* ============ CHIFFRES CLÉS ============ */}
+      <section className="wrap" aria-label="Le garage en chiffres" style={{ paddingTop: 0 }}>
+        <ul className="keyfacts">
+          <li><b className="num">{new Date().getFullYear() - 2019}</b><span>ans à Milhaud<small>garage indépendant depuis 2019</small></span></li>
+          <li><b className="num">{rating}<i>/5</i></b><span>{s.googleCount} avis Google<small>note publique, vérifiable</small></span></li>
+          <li><b className="num">{available.length}</b><span>véhicules en stock<small>préparés dans notre atelier</small></span></li>
+          <li><b className="num">2<i> ans</i></b><span>de garantie légale<small>défauts présumés 12 mois</small></span></li>
+        </ul>
+      </section>
+
       {/* ============ L’ATELIER ============ */}
       <section className="s6 wrap" aria-labelledby="svc-title">
         <div className="s6-head">
@@ -182,12 +192,12 @@ export default async function Home() {
       </section>
 
       {/* ============ AVIS (ajoutés depuis l’admin) ============ */}
-      {reviews.length > 0 && (
-        <section className="s6 wrap" aria-labelledby="rev-title">
-          <div className="s6-head">
-            <h2 id="rev-title" className="t6">Ils nous font <span>confiance</span></h2>
-            <a href={s.googleUrl} target="_blank" rel="noopener" className="link-arrow">Tous les avis Google <ArrowRight /></a>
-          </div>
+      <section className="s6 wrap" aria-labelledby="rev-title">
+        <div className="s6-head">
+          <h2 id="rev-title" className="t6">Ils nous font <span>confiance</span></h2>
+          <a href={s.googleUrl} target="_blank" rel="noopener" className="link-arrow">Tous les avis Google <ArrowRight /></a>
+        </div>
+        {reviews.length > 0 && (
           <div className="rev6">
             {reviews.slice(0, 3).map((r) => (
               <article key={r.id} className="rev6-card">
@@ -197,8 +207,15 @@ export default async function Home() {
               </article>
             ))}
           </div>
-        </section>
-      )}
+        )}
+        <div className="rev-cta">
+          <div>
+            <b>Vous êtes passé chez nous ?</b>
+            <span>Un avis prend 30 secondes et aide le garage plus que vous ne l’imaginez. Merci !</span>
+          </div>
+          <a href="/avis" target="_blank" rel="noopener" className="btn btn-accent">Laisser un avis Google</a>
+        </div>
+      </section>
 
       {/* ============ INFOS PRATIQUES ============ */}
       <section className="s6 wrap" aria-label="Infos pratiques">

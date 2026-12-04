@@ -10,6 +10,7 @@ export default async function Demandes({ searchParams }: { searchParams: Promise
     ['reprise', 'Reprises', (l) => l.type === 'reprise'],
     ['rdv', 'Rendez-vous', (l) => l.type === 'rdv'],
     ['vehicule', 'Véhicules', (l) => l.type === 'vehicule'],
+    ['alerte', 'Alertes stock', (l) => l.type === 'alerte'],
     ['traitees', 'Traitées', (l) => l.status === 'traitee'],
     ['toutes', 'Toutes', () => true],
   ]
