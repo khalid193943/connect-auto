@@ -15,6 +15,8 @@ export default async function Services() {
   return (
     <>
       <PageHero
+        bg="/images/atelier.webp"
+        bgPos="center 50%"
         crumbs={[{ name: 'Services', url: '/services' }]}
         eyebrow="L’atelier"
         art="logo"

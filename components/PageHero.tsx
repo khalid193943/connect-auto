@@ -1,11 +1,12 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { JsonLd } from './JsonLd'
 import { breadcrumbs } from '@/lib/schema'
 import { Slot } from './Slot'
 import { CarArt } from './Logo'
 
 export function PageHero({
-  crumbs, eyebrow, title = '', accent, lead, children, slot, images, icon, className, art, artNode,
+  crumbs, eyebrow, title = '', accent, lead, children, slot, images, icon, className, art, artNode, bg, bgPos,
 }: {
   crumbs: { name: string; url: string }[]
   eyebrow?: string
@@ -20,13 +21,22 @@ export function PageHero({
   /** grande illustration à droite : voiture, utilitaire, camion, moto, ou 'logo' (la voiture du logo) */
   art?: string
   artNode?: React.ReactNode
+  /** photo de fond plein cadre (chemin dans /public), avec voile sombre : titre en blanc par-dessus */
+  bg?: string
+  /** point d’attention de la photo, ex. « center 60% » */
+  bgPos?: string
 }) {
   const all = [{ name: 'Accueil', url: '/' }, ...crumbs]
   return (
-    <section className={`page-hero ${slot ? 'with-img' : ''} ${className ?? ''}`}>
+    <section className={`page-hero ${slot ? 'with-img' : ''} ${bg && !slot ? 'with-bg' : ''} ${className ?? ''}`}>
       {slot && <Slot id={slot} images={images} icon={icon} priority alt="" />}
-      {artNode && !slot && <div className="ph-art" aria-hidden>{artNode}</div>}
-      {art && !slot && (
+      {bg && !slot && (
+        <div className="ph-bg" aria-hidden>
+          <Image src={bg} alt="" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: bgPos ?? 'center' }} />
+        </div>
+      )}
+      {artNode && !slot && !bg && <div className="ph-art" aria-hidden>{artNode}</div>}
+      {art && !slot && !bg && (
         <div className="ph-art" aria-hidden>
           {art === 'logo' ? <CarArt /> : (
             // eslint-disable-next-line @next/next/no-img-element

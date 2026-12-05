@@ -63,6 +63,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         crumbs={[{ name: 'Occasions', url: '/occasions' }, { name: c.label, url: `/occasions/${c.key}` }]}
         eyebrow="Le stock"
         art={ILLUS[c.key]}
+        bg={`/images/cat-${c.key}.webp`}
+        bgPos="center 45%"
         title={c.label}
         accent="d’occasion"
         lead={c.seoText}

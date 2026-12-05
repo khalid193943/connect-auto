@@ -21,6 +21,8 @@ export default async function Contact() {
   return (
     <>
       <PageHero
+        bg="/images/hero-studio.webp"
+        bgPos="center 40%"
         crumbs={[{ name: 'Contact', url: '/contact' }]}
         eyebrow="Contact & accès"
         art="voiture"

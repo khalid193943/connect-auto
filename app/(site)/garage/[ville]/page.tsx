@@ -38,6 +38,8 @@ export default async function GaragePres({ params }: { params: Promise<{ ville: 
   return (
     <>
       <PageHero
+        bg="/images/hero-utilitaires.webp"
+        bgPos="center 55%"
         crumbs={[{ name: 'Le garage', url: '/a-propos' }, { name: `Près de ${a.name}`, url: `/garage/${a.slug}` }]}
         eyebrow={a.km ? `À ${a.km} km de ${a.name}` : 'À Milhaud'}
         title={`Votre garage utilitaires près de ${a.name}`}

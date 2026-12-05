@@ -18,6 +18,8 @@ export default async function RendezVous() {
   return (
     <>
       <PageHero
+        bg="/images/atelier.webp"
+        bgPos="center 50%"
         crumbs={[{ name: 'Rendez-vous', url: '/rendez-vous' }]}
         eyebrow="Atelier"
         art="utilitaire"

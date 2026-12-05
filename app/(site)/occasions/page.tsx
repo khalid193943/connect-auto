@@ -18,6 +18,8 @@ export default async function Occasions() {
   return (
     <>
       <PageHero
+        bg="/images/hero-utilitaires.webp"
+        bgPos="center 55%"
         crumbs={[{ name: 'Occasions', url: '/occasions' }]}
         eyebrow="Le stock"
         art="utilitaire"

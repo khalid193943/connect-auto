@@ -16,6 +16,8 @@ export default async function Tarifs() {
   return (
     <>
       <PageHero
+        bg="/images/detail-freinage.webp"
+        bgPos="center 50%"
         crumbs={[{ name: 'Tarifs', url: '/tarifs' }]}
         eyebrow="Transparence"
         art="logo"

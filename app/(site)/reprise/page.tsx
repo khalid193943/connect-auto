@@ -17,6 +17,8 @@ export default async function Reprise() {
   return (
     <>
       <PageHero
+        bg="/images/reprise.webp"
+        bgPos="center 45%"
         crumbs={[{ name: 'Reprise', url: '/reprise' }]}
         eyebrow="Vente & reprise"
         art="voiture"

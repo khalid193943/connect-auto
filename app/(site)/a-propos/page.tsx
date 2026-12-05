@@ -19,6 +19,8 @@ export default async function About() {
   return (
     <>
       <PageHero
+        bg="/images/hero-utilitaires.webp"
+        bgPos="center 60%"
         crumbs={[{ name: 'Le garage', url: '/a-propos' }]}
         eyebrow="Le garage"
         art="logo"
