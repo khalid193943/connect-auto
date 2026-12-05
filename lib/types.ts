@@ -148,6 +148,8 @@ export interface Review {
   text: string
   date: string
   visible: boolean
+  /** google = relevé sur la fiche Google (affiché avec le badge Google) ; absent = saisi dans l’admin */
+  source?: 'google'
 }
 
 export type DayHours = [string, string][]
@@ -212,5 +214,7 @@ export interface Collections {
   reviews: Review
   settings: Settings
   users: User
+  /** petites notes techniques (version des données de départ, avis Google retirés…) */
+  meta: { id: string; version?: number; ids?: string[] }
 }
 export type CollectionName = keyof Collections

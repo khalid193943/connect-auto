@@ -1,5 +1,6 @@
 import type { Client, Doc, Lead, PriceItem, Review, Settings, Vehicle } from './types'
 import { GOOGLE_MAPS_URL, GOOGLE_REVIEW_URL } from './geo'
+import { GOOGLE_REVIEWS } from './google-reviews'
 import { SEED_SERVICES } from './seed-services'
 
 export { SEED_SERVICES }
@@ -94,7 +95,7 @@ const LBC_MILHAUD = 'https://www.leboncoin.fr/cl/utilitaires/cp_milhaud_30540'
 const NOT_ON_LEBONCOIN = new Set(['v13', 'v14', 'v15', 'v17', 'v18', 'v19', 'v21', 'v23', 'v24'])
 
 /** À augmenter quand le stock de départ change : les véhicules jamais modifiés dans l’admin sont alors mis à jour. */
-export const SEED_VERSION = 5
+export const SEED_VERSION = 6
 
 /** Anciens textes par défaut : remplacés par les nouveaux s’ils n’ont pas été modifiés dans l’admin. */
 export const OLD_TEXTS: Record<string, string[]> = {"heroEyebrow": ["Garage & véhicules d’occasion · Milhaud, près de Nîmes", "Garage & occasions · Milhaud, à 10 min de Nîmes"], "heroLine1": ["Votre véhicule.", "Achetez malin."], "heroLine2": ["Notre métier.", "Roulez serein."], "heroText": ["Achat, vente et reprise de voitures, utilitaires, camions et motos d’occasion. Entretien, mécanique, carrosserie et pneus dans notre atelier de la route de Nîmes.", "Voitures, utilitaires, camions et motos d’occasion. Reprise de votre véhicule. Atelier toutes marques. Tout au même endroit, route de Nîmes."], "aboutTitle": ["Un garage indépendant, un seul interlocuteur"], "aboutText": ["Connect Auto est un garage indépendant installé depuis 2019 au 1520 route de Nîmes, à Milhaud. Ici, la même équipe vend, reprend, entretient et répare votre véhicule : vous savez à qui vous parlez, du premier appel à la remise des clés."], "repriseText": ["Vous changez de véhicule ou vous voulez simplement vendre le vôtre ? Envoyez quelques photos et les informations principales : nous vous rappelons avec une proposition."]}
@@ -307,7 +308,7 @@ export const SEED_PRICES: PriceItem[] = [
   { id: 'p10', group: 'Carte grise', label: 'Frais de démarche (hors taxes de l’État)', price: '', order: 10 },
 ]
 
-export const SEED_REVIEWS: Review[] = []
+export const SEED_REVIEWS: Review[] = GOOGLE_REVIEWS
 
 export const SEED_CLIENTS: Client[] = [
   { id: 'c1', kind: 'pro', name: 'Exemple · Karim B.', company: 'Exemple Plomberie', phone: '06 00 00 00 01', address: 'Nîmes', demo: true, createdAt: day(6) },

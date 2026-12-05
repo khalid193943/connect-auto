@@ -9,6 +9,7 @@ import { slotSrc } from '@/lib/images'
 import { telHref } from '@/lib/format'
 import { VehicleCard } from '@/components/VehicleCard'
 import { CardRail } from '@/components/CardRail'
+import { GoogleReviews } from '@/components/GoogleReviews'
 import { OpenStatus } from '@/components/OpenStatus'
 import { SERVICE_ICONS, Stars, IconHandshake } from '@/components/icons'
 
@@ -197,24 +198,7 @@ export default async function Home() {
           <h2 id="rev-title" className="t6">Ils nous font <span>confiance</span></h2>
           <a href={s.googleUrl} target="_blank" rel="noopener" className="link-arrow">Tous les avis Google <ArrowRight /></a>
         </div>
-        {reviews.length > 0 && (
-          <div className="rev6">
-            {reviews.slice(0, 3).map((r) => (
-              <article key={r.id} className="rev6-card">
-                <Stars value={r.rating} />
-                <p>« {r.text} »</p>
-                <b>{r.author}</b>
-              </article>
-            ))}
-          </div>
-        )}
-        <div className="rev-cta">
-          <div>
-            <b>Vous êtes passé chez nous ?</b>
-            <span>Un avis prend 30 secondes et aide le garage plus que vous ne l’imaginez. Merci !</span>
-          </div>
-          <a href="/avis" target="_blank" rel="noopener" className="btn btn-accent">Laisser un avis Google</a>
-        </div>
+        <GoogleReviews reviews={reviews.filter((r) => r.rating >= 5)} rating={Number(s.googleRating) || 5} count={s.googleCount} googleUrl={s.googleUrl} />
       </section>
 
       {/* ============ INFOS PRATIQUES ============ */}

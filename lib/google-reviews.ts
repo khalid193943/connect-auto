@@ -1,0 +1,28 @@
+import type { Review } from './types'
+
+/**
+ * Avis Google réels de la fiche « Connect auto » (Milhaud), relevés le 5 décembre 2026 : 4,3/5, 23 avis (19 × 5 étoiles, 4 × 1 étoile).
+ * Prénom + initiale comme affiché sur Google, texte tel quel (fautes comprises : ce sont les mots des clients).
+ * Les dates sont le mois de visite indiqué par Google. Affichés sur le site avec le lien vers la fiche complète.
+ */
+export const GOOGLE_REVIEWS: Review[] = [
+  { id: 'g-thomas-j', author: 'Thomas J.', rating: 5, date: '2026-12-01', visible: true, source: 'google', text: 'Professionnel sérieux. Panne turbo quelques mois après l’achat, prend en charge une partie des réparations sans sourciller 👍' },
+  { id: 'g-tom-f', author: 'Tom F.', rating: 5, date: '2026-09-01', visible: true, source: 'google', text: 'Connect Auto est une entreprise fiable et professionnelle ! J’ai acheté une fourgonnette chez eux et j’en suis très content. Le gérant s’est montré arrangeant et à l’écoute, et il a même fait bien plus que ce que j’en attendais. Je vous invite à les contacter en priorité et sans hésitation pour la recherche de votre nouvel utilitaire. Tout était parfait.' },
+  { id: 'g-romane-p', author: 'Romane P.', rating: 5, date: '2026-07-01', visible: true, source: 'google', text: 'Prise en charge très rapide. D’une gentillesse extrême, même le café est offert. Je recommande.' },
+  { id: 'g-master', author: 'Client vérifié Google', rating: 5, date: '2026-09-01', visible: true, source: 'google', text: 'J’ai acheté un Master chez Connect Auto et je peux dire que ce revendeur est fiable et de confiance. Ne pas hésiter, c’est Fouad le gérant, très sympathique.' },
+  { id: 'g-muriel-l', author: 'Muriel L.', rating: 5, date: '2025-12-01', visible: true, source: 'google', text: 'Lors de l’achat de mon véhicule, il y avait 2 réparations mécaniques à effectuer sur le fourgon. J’ai fait les réparations chez mon mécano et vous m’avez remboursé les frais occasionnés. Je tiens à vous remercier sincèrement pour votre honnêteté.' },
+  { id: 'g-jean-claude-m', author: 'Jean-Claude M.', rating: 5, date: '2025-01-01', visible: true, source: 'google', text: 'J’ai acheté un utilitaire pour le transformer en van il y a 3 ans et j’en suis très satisfait. Le conseil du patron a fait que je suis parti avec un Vivaro, à mon grand étonnement économique. Ils ont fait l’entretien pendant la garantie, même après un petit souci de climatisation qui a été réglé. Je conseille les yeux fermés : des gens sympathiques, accueillants et commerciaux.' },
+  { id: 'g-do-d', author: 'Do D.', rating: 5, date: '2025-01-01', visible: true, source: 'google', text: 'J’ai acheté un Kangoo, aucun souci 3 mois après : vidange, distribution, etc. Au top l’équipe.' },
+  { id: 'g-marie-rose-v', author: 'Marie-Rose V.', rating: 5, date: '2024-02-01', visible: true, source: 'google', text: 'Nous avons trouvé chez Connect Auto des personnes polies, accueillantes, compétentes, à l’écoute, et surtout le véhicule que nous cherchions, prix correct, garanti. Un entretien téléphonique après la fin de la garantie m’a confirmé l’intérêt que le dirigeant garde à l’égard de ses clients. Une qualité de contact extrêmement rare de nos jours.' },
+  { id: 'g-radmou', author: 'Radmou84', rating: 5, date: '2024-01-01', visible: true, source: 'google', text: 'J’ai acheté une dépanneuse chez Connect Auto, ça fait plus d’un an que je roule avec, aucun souci. J’envisage même d’en acheter une seconde chez eux. Contrairement à beaucoup de garages, quand on les appelle ils sont présents pour toutes informations.' },
+  { id: 'g-jacques', author: 'Jacques', rating: 5, date: '2023-12-01', visible: true, source: 'google', text: 'Professionnels, sympathiques, sérieux et honnêtes. J’ai découvert par la suite un oubli de bouchons de galerie et un feu arrière cassé : c’est sans difficulté que les pièces neuves m’ont été fournies. Bon véhicule qui correspond à mes attentes.' },
+  { id: 'g-jeremy', author: 'Jeremy', rating: 5, date: '2023-04-01', visible: true, source: 'google', text: 'Plusieurs utilitaires achetés, très satisfait par Connect Auto. Je recommande vivement.' },
+  { id: 'g-franck-b', author: 'Franck B.', rating: 5, date: '2023-02-01', visible: true, source: 'google', text: 'Accueil très bien, même s’ils sont occupés. J’ai enfin pu voir des véhicules à des prix « normaux » et dans des états convenables, pas des tas de ferraille vendus à prix d’or.' },
+  { id: 'g-mohammed-m', author: 'Mohammed M.', rating: 5, date: '2022-01-01', visible: true, source: 'google', text: 'Excellent garage, nous avons souvent recours à eux, que ce soit pour l’achat de véhicules pro ou personnels ou même des réparations. Toujours de très bons conseils. Je recommande fortement.' },
+  { id: 'g-jean-louis-b', author: 'Jean Louis B.', rating: 5, date: '2022-05-01', visible: true, source: 'google', text: 'Des personnes très professionnelles et un sérieux 👌' },
+  { id: 'g-claudie-sergio', author: 'Claudie et Sergio', rating: 5, date: '2021-03-01', visible: true, source: 'google', text: 'Je viens d’acquérir un utilitaire chez eux et je peux certifier que tout s’est très bien passé. La politesse, la gentillesse, l’écoute. Véhicule à disposition dans le délai convenu ! Un garage sérieux, le patron très sympathique et serviable. Secrétaire sympa, souriante et réactive.' },
+  { id: 'g-xav-c', author: 'Xav C.', rating: 5, date: '2020-09-01', visible: true, source: 'google', text: 'Super garage sérieux et personnes très gentilles.' },
+]
+
+/** Résumé public de la fiche au moment du relevé. */
+export const GOOGLE_SUMMARY = { rating: 4.3, count: 23, five: 19, one: 4 }

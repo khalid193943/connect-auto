@@ -448,6 +448,12 @@ export async function saveReview(_: R, fd: FormData): Promise<R> {
 export async function deleteReview(id: string) {
   await requirePerm('site')
   await remove('reviews', id)
+  if (id.startsWith('g-')) {
+    // avis Google relevé : on note qu’il a été retiré pour ne pas le remettre lors d’une mise à jour du site
+    const meta = await get('meta', 'reviews-removed')
+    const ids = [...new Set([...(meta?.ids ?? []), id])]
+    await put('meta', { id: 'reviews-removed', ids })
+  }
   refreshSite()
 }
 

@@ -6,6 +6,7 @@ import {
   OLD_TEXTS,
   SEED_CLIENTS, SEED_DOCS, SEED_LEADS, SEED_PRICES, SEED_REVIEWS, SEED_SERVICES, SEED_SETTINGS, SEED_VEHICLES,
 } from './seed'
+import { GOOGLE_REVIEWS } from './google-reviews'
 
 const DB_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || ''
 export const HAS_DB = DB_URL.length > 0
@@ -21,6 +22,7 @@ const seedData = (): { [K in CollectionName]: Collections[K][] } => ({
   reviews: SEED_REVIEWS,
   settings: [SEED_SETTINGS],
   users: [],
+  meta: [],
 })
 
 /* ------------------------------------------------------------------ */
@@ -80,6 +82,9 @@ async function init() {
       }
     }
     for (const r of rows) if (r.data.demo && !SEED_VEHICLES.some((v) => v.id === r.id)) await sql`delete from ca_docs where col = 'vehicles' and id = ${r.id}`
+    // Avis Google réels : ajoutés une fois ; un avis retiré dans l’admin n’est pas réinséré (trace « meta/reviews-removed »)
+    const removed = ((await sql`select data from ca_docs where col = 'meta' and id = 'reviews-removed'`) as { data: { ids: string[] } }[])[0]?.data.ids ?? []
+    for (const r of GOOGLE_REVIEWS) if (!removed.includes(r.id)) await sql`insert into ca_docs (col, id, data) values ('reviews', ${r.id}, ${JSON.stringify(r)}::jsonb) on conflict do nothing`
     const st = (await sql`select data from ca_docs where col = 'settings' and id = 'site'`) as { data: Record<string, unknown> }[]
     if (st[0]) {
       const cur = { ...st[0].data }
