@@ -92,6 +92,10 @@ async function init() {
       for (const [k, olds] of Object.entries(OLD_TEXTS)) {
         if (olds.includes(cur[k] as string)) { cur[k] = (SEED_SETTINGS as unknown as Record<string, unknown>)[k]; changed = true }
       }
+      // fiche Google : lien précis vers la fiche (au lieu d’une recherche) et compteur d’avis relevé
+      if (typeof cur.googleUrl === 'string' && /google\.com\/maps\/search/.test(cur.googleUrl)) { cur.googleUrl = SEED_SETTINGS.googleUrl; changed = true }
+      if (cur.googleCount === 22) { cur.googleCount = SEED_SETTINGS.googleCount; changed = true }
+      if (!cur.googleReviewUrl) { cur.googleReviewUrl = SEED_SETTINGS.googleReviewUrl; changed = true }
       if (changed) await sql`update ca_docs set data = ${JSON.stringify(cur)}::jsonb, updated_at = now() where col = 'settings' and id = 'site'`
     }
     await sql`insert into ca_docs (col, id, data) values ('meta', 'seed', ${JSON.stringify({ version: SEED_VERSION })}::jsonb)
