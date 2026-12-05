@@ -1839,3 +1839,22 @@ html:not([data-theme='dark']):has(.page-hero.with-bg, .page-hero.with-img) .hdr:
 html:not([data-theme='dark']):has(.page-hero.with-bg, .page-hero.with-img) .hdr:not(.solid) .hdr-burger { border-color: rgba(255, 255, 255, .35); color: #fff; }
 html:not([data-theme='dark']):has(.page-hero.with-bg, .page-hero.with-img) .hdr:not(.solid) .hlogo .hl-clair { display: none; }
 html:not([data-theme='dark']):has(.page-hero.with-bg, .page-hero.with-img) .hdr:not(.solid) .hlogo .hl-sombre { display: block; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35)); }
+
+/* Photos d’en-tête : toujours assombries, quel que soit le thème, pour que menu et titre restent lisibles */
+html .page-hero.with-img::before, html[data-theme='light'] .page-hero.with-img::before {
+  background:
+    linear-gradient(90deg, rgba(13, 17, 22, .82) 0%, rgba(13, 17, 22, .55) 50%, rgba(13, 17, 22, .3) 100%),
+    linear-gradient(180deg, rgba(13, 17, 22, .78) 0%, rgba(13, 17, 22, .25) 32%, rgba(13, 17, 22, .35) 62%, rgba(13, 17, 22, .94) 100%);
+}
+.page-hero.with-img > .slot img, .page-hero.with-bg .ph-bg img { filter: brightness(.72) saturate(.82) contrast(1.05); }
+.page-hero.with-img, .page-hero.with-img .crumbs a, .page-hero.with-img .crumbs span, .page-hero.with-img .lead { color: #fff; }
+.page-hero.with-img .crumbs, .page-hero.with-img .crumbs a, .page-hero.with-img .crumbs span { color: rgba(255, 255, 255, .78); }
+.page-hero.with-img .lead { color: rgba(255, 255, 255, .88); }
+.page-hero.with-img h1.display { color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .4); }
+.page-hero.with-img .eyebrow { color: var(--accent); }
+html[data-theme='light'] .page-hero.with-img h1.display, html[data-theme='light'] .page-hero.with-img .lead { color: #fff; }
+html[data-theme='light'] .page-hero.with-img .lead { color: rgba(255, 255, 255, .88); }
+html[data-theme='light'] .page-hero.with-img .btn:not(.btn-accent) { background: rgba(255, 255, 255, .92); color: #111; }
+@media (max-width: 700px) {
+  html .page-hero.with-img::before, html[data-theme='light'] .page-hero.with-img::before { background: linear-gradient(180deg, rgba(13, 17, 22, .8), rgba(13, 17, 22, .5) 45%, rgba(13, 17, 22, .95)); }
+}
